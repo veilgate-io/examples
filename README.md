@@ -15,6 +15,14 @@ A Spring Boot server with two endpoints and a page with three buttons.
 - The client sends only `/api/secret/**` through the tunnel (`only: ['/api/secret/**']`), so the
   page shows both kinds of request side by side, with the requests that really left the browser.
 
+![The quickstart page after pressing the three buttons: the requests on the wire next to the result each call returned](./quickstart/docs/quickstart.png)
+
+Reading the screenshot, top to bottom:
+
+- **`/api/hello`** is not in `only`, so it leaves the browser as an ordinary request. Path, query and response body are readable on the wire.
+- **`/api/secret/echo`** is in `only`. The first call adds one handshake (`POST /pq/hello`, the public key and the ciphertext of the key exchange). The request itself is a single `POST /pq/call` whose body and response are binary records: the path, the card number and the answer are not visible. The calling code still receives plain JSON.
+- **The same POST with plain `fetch`** shows the card number on the wire, and the server answers `403 tunnel_required`.
+
 ### Run it
 
 Needs JDK 21 and Node 20.19 or later.
