@@ -45,7 +45,8 @@ jobs:
           node index.mjs | tee client.log
           grep -q "hello veilgate" client.log
           grep -q "received" client.log
-          grep -q "tunnel_required" client.log
+          grep -q "no tunnel  -> 403" client.log
+          grep -q "echo: hello over a websocket" client.log
 
       - name: Build the page
         working-directory: quickstart/client
