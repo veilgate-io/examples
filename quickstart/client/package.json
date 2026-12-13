@@ -1,0 +1,11 @@
+{
+  "name": "veilgate-quickstart-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "cli": "node index.mjs"
+  },
+  "dependencies": { "@veilgate-io/client": "^0.1.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}

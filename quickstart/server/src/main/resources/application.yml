@@ -1,0 +1,7 @@
+server:
+  port: 8080
+
+veilgate:
+  token: ${VEILGATE_TOKEN:quickstart-token-change-me}   # shared with the client
+  protected-paths:
+    - /api/secret/**                                    # tunnel-only: plaintext requests get 403
