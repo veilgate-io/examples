@@ -27,12 +27,13 @@
     .kv i { font-style: normal; color: #666; font-size: 12px; }
     .kv code { overflow-wrap: anywhere; }
     pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .cols img { display: block; margin-top: 10px; border: 1px solid #0b0b0c; }
     @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .cols > div + div { border-left: 0; border-top: 1px solid #0b0b0c; } }
   </style>
 </head>
 <body>
   <h1>Veilgate quickstart</h1>
-  <p>Only <code>/api/secret/**</code> goes through the tunnel. Each result shows the requests that really left the browser, the same bytes the Network tab shows, next to what the calling code received.</p>
+  <p>Only <code>/api/secret/**</code> goes through the tunnel: HTTP calls, file uploads and downloads, and WebSockets alike. Each result shows the requests that really left the browser, the same bytes the Network tab shows, next to what the calling code received.</p>
   <div class="row">
     <input id="name" value="veilgate" aria-label="Name">
     <button id="hello">GET /api/hello (plain)</button>
@@ -41,6 +42,16 @@
     <input id="card" value="1234-5678" aria-label="Card">
     <button id="secret">POST /api/secret/echo (encrypted)</button>
     <button id="plain" class="plain">Same POST without the tunnel</button>
+  </div>
+  <div class="row">
+    <input id="msg" value="hello over a websocket" aria-label="Message">
+    <button id="ws">WebSocket /api/secret/chat (encrypted)</button>
+    <button id="wsplain" class="plain">Same WebSocket without the tunnel</button>
+  </div>
+  <div class="row">
+    <input id="file" type="file" aria-label="File">
+    <button id="upload">Upload a file (encrypted)</button>
+    <button id="download">Download an image (encrypted)</button>
   </div>
   <div id="out"></div>
   <script type="module" src="/main.js"></script>

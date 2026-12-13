@@ -10,5 +10,6 @@ repositories { mavenCentral() }
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
-    implementation 'io.github.veilgate-io:veilgate-servlet:0.1.0'
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    implementation 'io.github.veilgate-io:veilgate-servlet:0.3.0'
 }

@@ -5,3 +5,10 @@ veilgate:
   token: ${VEILGATE_TOKEN:quickstart-token-change-me}   # shared with the client
   protected-paths:
     - /api/secret/**                                    # tunnel-only: plaintext requests get 403
+  max-body-size: 20971520                               # largest request through the tunnel (default 1 MiB): 20 MiB for uploads
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB

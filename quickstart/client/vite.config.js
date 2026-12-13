@@ -7,8 +7,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/pq': 'http://localhost:8080',
-      '/api': 'http://localhost:8080',
+      '/pq': { target: 'http://localhost:8080', ws: true },    // ws: the tunnel's WebSocket endpoint, /pq/ws
+      '/api': { target: 'http://localhost:8080', ws: true },
     },
   },
 });
